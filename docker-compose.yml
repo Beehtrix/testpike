@@ -237,7 +237,7 @@ services:
   # port is an env key with a shipped default so installs can remap freely.
   tp-core:
     profiles: ["app"]
-    image: testpike/core:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/core:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-core
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -270,7 +270,7 @@ services:
 
   tp-admin:
     profiles: ["app"]
-    image: testpike/admin:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/admin:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-admin
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -299,7 +299,7 @@ services:
 
   tp-api:
     profiles: ["app"]
-    image: testpike/api:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/api:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-api
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -328,7 +328,7 @@ services:
 
   tp-ai-service:
     profiles: ["app"]
-    image: testpike/ai-service:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/ai-service:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-ai-service
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -366,7 +366,7 @@ services:
   # plane works out of the box; pin one key only for capacity isolation.
   tp-mock-server:
     profiles: ["app"]
-    image: testpike/mock-server:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/mock-server:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-mock-server
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -396,7 +396,7 @@ services:
 
   tp-web:
     profiles: ["app"]
-    image: testpike/web:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/web:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-web
     build:
       context: .
@@ -466,7 +466,7 @@ services:
   # value below is env-key indirection resolved from the install .env.
   tp-executor:
     profiles: ["executor"]
-    image: testpike/executor:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/executor:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-executor
     build:
       context: .
@@ -491,7 +491,7 @@ services:
 
   tp-fixtures:
     profiles: ["executor"]
-    image: testpike/executor:${TP_IMAGE_TAG:-local}
+    image: ${TP_IMAGE_PREFIX:-testpike}/executor:${TP_IMAGE_TAG:-local}
     container_name: ${TP_CONTAINER_PREFIX:-testpike}-fixtures
     # Override the image entrypoint: the shared executor image boots the
     # runner by default; an un-overridden fixture container would register
